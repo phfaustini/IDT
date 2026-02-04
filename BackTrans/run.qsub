@@ -1,0 +1,24 @@
+#!/bin/bash
+
+# qsub -N shakespeare_backtrans -v dataset=shakespeare,batch=16,lr=1e-5,epochs=50,dbg=0 run.qsub
+
+
+#PBS -q gpuvolta
+#PBS -P yp42
+#PBS -l ncpus=12
+#PBS -l ngpus=1
+#PBS -l mem=32g
+#PBS -l walltime=08:50:00
+#PBS -l wd
+#PBS -l storage=gdata/sa4
+
+
+source ~/conda-setup3.sh
+conda activate idt
+python --version
+
+
+TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 TRANSFORMERS_NO_ADVISORY_WARNINGS=1 PYTHONUNBUFFERED=1 CUBLAS_WORKSPACE_CONFIG=:16:8 \
+python -u /scratch/yp42/P/PrivacyAttack/BackTrans/bart_backtrans.py \
+--dataset $dataset --project_folder /scratch/yp42/P/PrivacyAttack/BackTrans \
+--debug $dbg --epochs $epochs --batch_size $batch --alpha 1.0 --lr $lr --device cuda  

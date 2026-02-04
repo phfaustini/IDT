@@ -1,0 +1,22 @@
+#!/bin/bash
+
+#qsub -N iga_cifar_resnet_np_inf -v iter=24000,mechanism=non_private,noise=inf,batch=8,dataset=cifar10,model_name=resnet20,lr=0.001 run_iga.qsub
+#qsub -N iga_fmnist_resnet_np_inf -v iter=24000,mechanism=non_private,noise=inf,batch=8,dataset=fmnist,model_name=resnet20,lr=0.001 run_iga.qsub
+
+
+#PBS -q gpuvolta
+#PBS -P yp42
+#PBS -l ncpus=12
+#PBS -l ngpus=1
+#PBS -l mem=32g
+#PBS -l walltime=15:00:00
+#PBS -l wd
+#PBS -l storage=gdata/sa4
+
+
+source ~/conda-setup3.sh
+conda activate py
+python --version
+
+
+CUBLAS_WORKSPACE_CONFIG=:16:8 python -u /scratch/yp42/P/PrivacyAttack/BackTrans/zero_shot_translator.py --dataset $dataset

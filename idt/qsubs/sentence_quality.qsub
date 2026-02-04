@@ -1,0 +1,19 @@
+#!/bin/bash
+
+# qsub -v a=0,vnswap=0,np=0.15,nu=0.1,b=32,d=toefl_full_essays,db=0,atck=0,vctm=1,e=10,exp=0,f=0,lr=3e-5,m=distilroberta-base,s=1,st=transformer -N toefl run_toefl.qsub
+
+#PBS -q gpuvolta
+#PBS -P yp42
+#PBS -l ncpus=12
+#PBS -l ngpus=1
+#PBS -l mem=32g
+#PBS -l walltime=01:00:00
+#PBS -l wd
+#PBS -l storage=scratch/yp42
+
+source ~/conda-setup3.sh
+conda activate idtdp
+python --version
+
+TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 TRANSFORMERS_NO_ADVISORY_WARNINGS=1 PYTHONUNBUFFERED=1 CUBLAS_WORKSPACE_CONFIG=:16:8 \
+python -u /scratch/yp42/PrivacyAttack/privacy_attack/sentence_quality_idt.py

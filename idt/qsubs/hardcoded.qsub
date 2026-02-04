@@ -1,0 +1,24 @@
+#!/bin/bash
+
+#PBS -q gpuvolta
+#PBS -P yp42
+#PBS -l ncpus=12
+#PBS -l ngpus=1
+#PBS -l mem=32g
+#PBS -l walltime=03:00:00
+#PBS -l wd
+#PBS -l storage=gdata/sa4
+#PBS -l storage=scratch/yp42
+
+source ~/conda-setup.sh
+python --version
+
+
+TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 TRANSFORMERS_NO_ADVISORY_WARNINGS=1 PYTHONUNBUFFERED=1 CUBLAS_WORKSPACE_CONFIG=:16:8 \
+python -u /scratch/yp42/PrivacyAttack/privacy_attack/run_idt.py \
+--batch_size 8 --dataset shakespeare --debug 0 --device cuda \
+--do_attackers 1 --do_victims 1 --epochs 30 \
+--experiment_name 1 --flip_privacy_utility 0 \
+--lr 3e-5 --model_name distilgpt2 --shadows 1 --shadow_type distilroberta-base \
+--project_folder /scratch/yp42/PrivacyAttack/privacy_attack \
+--n_words_priv 0 --n_words_util 0

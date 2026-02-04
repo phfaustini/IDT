@@ -1,0 +1,17 @@
+#!/bin/bash
+
+#PBS -q normal
+#PBS -P yp42
+#PBS -l ncpus=48
+#PBS -l mem=190g
+#PBS -l walltime=00:10:00
+#PBS -l wd
+#PBS -l storage=gdata/sa4
+#PBS -l storage=scratch/yp42
+
+source ~/conda-setup.sh
+python --version
+
+
+TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 TRANSFORMERS_NO_ADVISORY_WARNINGS=1 PYTHONUNBUFFERED=1 CUBLAS_WORKSPACE_CONFIG=:16:8 \
+python -u /scratch/yp42/PrivacyAttack/privacy_attack/datasets/convert_dataset_to_csv.py --dataset trustpilot_age

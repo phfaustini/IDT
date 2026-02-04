@@ -1,0 +1,2 @@
+INFO -> 2023-12-06 14:29:28,632: shakespeare, args: Namespace(log_path='./log', dataset='shakespeare', save_path='./trained_model', model_type='distilroberta-base', epochs=30, num_labels=2, lr=3e-05, max_len=512, batch_size=8, use_cuda=True, num_workers=12, seed=42, log_steps=50, eval_steps=50, eps=1.0, top_k=20, embedding_type='glove.6B.50d', mapping_strategy='conservative', privatization_strategy='s1', save_stop_words=False)
+INFO -> 2023-12-06 14:35:20,478: train_data:23491,dev_data:2611,test_data:4000
